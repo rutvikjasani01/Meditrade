@@ -1,0 +1,42 @@
+.popup {
+background-color: #ee9cf4;
+padding: 10px;
+position: fixed;
+top: 10px;
+
+width: 97.5%;
+text-align: center;
+border-radius: 5px;
+}
+.faq-item {
+margin-bottom: 10px;
+border: 1px solid #fcfafc;
+border-radius: 4px;
+}
+.faq-question {
+padding: 10px;
+background: #fcfafc;
+cursor: pointer;
+margin-top: 10px;
+margin-bottom:10px;
+}
+.faq-answer {
+display: none;
+padding: 10px;
+background: #878984;
+margin-top: 10px;
+margin-bottom: 10px;
+
+}
+.certi-image {
+  width: 50%;
+  height: 100;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+
+body{
+     background-image: url("/image/image-2.jpg");
+}
+

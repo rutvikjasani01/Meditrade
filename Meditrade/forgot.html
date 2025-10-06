@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gmail Verification | Meditrade</title>
+  <style>
+    body {
+      background-color: #fbfcfc;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .gmail-box {
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    h2 {
+      text-align: center;
+      color: #1e90ff;
+      margin-bottom: 25px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      color: #333;
+    }
+    input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #007acc;
+    }
+  </style>
+</head>
+<body>
+  <div class="gmail-box">
+    <h2>Verify Gmail ID</h2>
+    <form onsubmit="return verifyGmailID()">
+      <label for="gmail">Gmail Address</label>
+      <input type="email" id="gmail" name="gmail" placeholder="example@gmail.com" required>
+      <button type="submit">Send OTP</button>
+    </form>
+  </div>
+
+  <script>
+    // Demo list of registered Gmail IDs – replace with your actual data source
+    const registeredGmails = ["rutvik@meditrade.com", "user1@gmail.com", "admin@meditrade.in"];
+
+    function isValidGmail(gmail) {
+      const gmailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+      return gmailPattern.test(gmail);
+    }
+
+    function verifyGmailID() {
+      const inputGmail = document.getElementById("gmail").value.trim();
+
+      if (!isValidGmail(inputGmail)) {
+        alert("Please enter a valid Gmail ID.");
+        return false;
+      }
+
+      if (!registeredGmails.includes(inputGmail)) {
+        alert("Gmail ID not registered. Please try again with a registered account.");
+        return false;
+      }
+
+      alert("OTP has been sent to your registered Gmail ID.");
+      // Optional: Redirect to OTP input page
+      // window.location.href = "/otp-verification.html";
+      return false;
+    }
+  </script>
+</body>
+</html>
